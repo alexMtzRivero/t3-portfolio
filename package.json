@@ -13,7 +13,9 @@
     "lint:fix": "next lint --fix",
     "preview": "next build && next start",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "signaling": "node signaling-server.js",
+    "dev:full": "concurrently \"npm run dev\" \"npm run signaling\""
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.3.0",
@@ -22,6 +24,7 @@
     "@trpc/client": "^11.0.0",
     "@trpc/react-query": "^11.0.0",
     "@trpc/server": "^11.0.0",
+    "concurrently": "^8.2.2",
     "html2canvas-pro": "^1.5.11",
     "jspdf": "^3.0.2",
     "next": "^15.2.3",
@@ -30,6 +33,7 @@
     "react-dom": "^19.0.0",
     "server-only": "^0.0.1",
     "superjson": "^2.2.1",
+    "ws": "^8.18.3",
     "zod": "^3.24.2"
   },
   "devDependencies": {

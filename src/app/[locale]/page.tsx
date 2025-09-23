@@ -17,11 +17,11 @@ export async function generateStaticParams() {
 }
 
 export default async function HomePage({
-  params: _params
+  params
 }: {
   params: Promise<{locale: string}>;
 }) {
-  // const {locale} = await params;
+  const {locale} = await params;
   return (
     <div className="min-h-screen bg-secondary-50 grid-pattern">
       <Navigation />

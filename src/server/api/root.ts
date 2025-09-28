@@ -1,4 +1,5 @@
 import { postRouter } from "~/server/api/routers/post";
+import { voiceRouter } from "~/server/api/routers/voice";
 import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
 
 /**
@@ -8,6 +9,7 @@ import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
  */
 export const appRouter = createTRPCRouter({
   post: postRouter,
+  voice: voiceRouter,
 });
 
 // export type definition of API

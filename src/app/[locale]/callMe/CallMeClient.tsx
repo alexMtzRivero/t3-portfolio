@@ -3,15 +3,14 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { CallControls } from './CallControls';
 import { CallStatus } from './CallStatus';
-import { RoomSelector } from './RoomSelector';
 import { useWebRTC } from './useWebRTC';
 
 export function CallMeClient() {
-  const [roomId, setRoomId] = useState<string>('');
   const [isInCall, setIsInCall] = useState(false);
   const [callStatus, setCallStatus] = useState<'idle' | 'connecting' | 'connected' | 'disconnected'>('idle');
   const [isMuted, setIsMuted] = useState(false);
   const [error, setError] = useState<string>('');
+  const [isSecureContext, setIsSecureContext] = useState(true); // Default to true for SSR
   
   const {
     localStream,
@@ -23,16 +22,18 @@ export function CallMeClient() {
     isConnected
   } = useWebRTC();
 
+  // Check if we're running on HTTPS or localhost on the client side
+  useEffect(() => {
+    const secure = typeof window !== 'undefined' && 
+      (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    setIsSecureContext(secure);
+  }, []);
+
   const handleStartCall = async () => {
-    if (!roomId.trim()) {
-      setError('Please enter a room ID');
-      return;
-    }
-    
     setError('');
     setCallStatus('connecting');
     try {
-      await startCall(roomId);
+      await startCall();
       setIsInCall(true);
       setCallStatus('connected');
     } catch (error) {
@@ -43,8 +44,8 @@ export function CallMeClient() {
     }
   };
 
-  const handleEndCall = () => {
-    endCall();
+  const handleEndCall = async () => {
+    await endCall();
     setIsInCall(false);
     setCallStatus('idle');
     setIsMuted(false);
@@ -56,16 +57,16 @@ export function CallMeClient() {
     setIsMuted(!isMuted);
   };
 
-  // Check if we're running on HTTPS or localhost
-  const isSecureContext = typeof window !== 'undefined' && 
-    (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold text-center mb-8 text-primary-900">
-          Voice Call
+          AI Voice Assistant
         </h1>
+        <p className="text-center text-lg text-gray-600 mb-8">
+          Talk to Alejandro's AI assistant about his background, experience, and skills
+        </p>
 
         {!isSecureContext && (
           <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
@@ -87,13 +88,6 @@ export function CallMeClient() {
           </div>
         )}
         
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
-          <RoomSelector 
-            roomId={roomId}
-            setRoomId={setRoomId}
-            disabled={isInCall}
-          />
-        </div>
 
         <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
           <CallStatus 
@@ -134,22 +128,13 @@ export function CallMeClient() {
           />
         </div>
 
-        {/* Audio elements for local and remote streams */}
+        {/* Audio element for local stream monitoring */}
         <div className="hidden">
           <audio 
             ref={(ref) => {
               if (ref && localStream) {
                 ref.srcObject = localStream;
                 ref.muted = true; // Local audio should be muted to prevent echo
-              }
-            }}
-            autoPlay
-          />
-          <audio 
-            ref={(ref) => {
-              if (ref && remoteStream) {
-                ref.srcObject = remoteStream;
-                ref.autoplay = true;
               }
             }}
             autoPlay

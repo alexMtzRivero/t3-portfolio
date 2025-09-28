@@ -12,13 +12,13 @@ export function CallStatus({ status, isConnected, isMuted }: CallStatusProps) {
   const getStatusText = () => {
     switch (status) {
       case 'idle':
-        return 'Ready to call';
+        return 'Ready to start conversation';
       case 'connecting':
-        return 'Connecting...';
+        return 'Connecting to AI assistant...';
       case 'connected':
-        return isConnected ? 'Connected' : 'Connecting...';
+        return isConnected ? 'Connected to AI assistant' : 'Connecting...';
       case 'disconnected':
-        return 'Call ended';
+        return 'Conversation ended';
       default:
         return 'Unknown status';
     }
@@ -42,7 +42,7 @@ export function CallStatus({ status, isConnected, isMuted }: CallStatusProps) {
   const getStatusIcon = () => {
     switch (status) {
       case 'idle':
-        return '📞';
+        return '🤖';
       case 'connecting':
         return '🔄';
       case 'connected':
@@ -57,7 +57,7 @@ export function CallStatus({ status, isConnected, isMuted }: CallStatusProps) {
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-semibold text-primary-900 mb-4">
-        Call Status
+        Voice Assistant Status
       </h2>
       
       <div className="flex items-center gap-3">
@@ -78,7 +78,7 @@ export function CallStatus({ status, isConnected, isMuted }: CallStatusProps) {
 
       {status === 'connecting' && (
         <div className="text-sm text-gray-600">
-          Please wait while we establish the connection...
+          Please wait while we connect to the AI assistant...
         </div>
       )}
     </div>

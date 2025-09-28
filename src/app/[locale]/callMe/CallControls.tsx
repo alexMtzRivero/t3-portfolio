@@ -22,7 +22,7 @@ export function CallControls({
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-semibold text-primary-900 mb-4">
-        Call Controls
+        Voice Assistant Controls
       </h2>
       
       <div className="flex justify-center gap-4">
@@ -36,7 +36,7 @@ export function CallControls({
                 : 'bg-green-600 hover:bg-green-700 hover:shadow-xl hover:scale-105'
             }`}
           >
-            📞 Start Call
+            🤖 Start Voice Assistant
           </button>
         ) : (
           <>
@@ -55,7 +55,7 @@ export function CallControls({
               onClick={onEndCall}
               className="px-6 py-4 bg-red-600 text-white rounded-full hover:bg-red-700 transition-colors text-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105"
             >
-              📵 End Call
+              📵 End Conversation
             </button>
           </>
         )}
@@ -63,7 +63,7 @@ export function CallControls({
 
       {isInCall && (
         <div className="text-center text-sm text-gray-600">
-          <p>Call is active. Use the controls above to manage your call.</p>
+          <p>Voice assistant is active. You can ask questions about Alejandro's background, experience, and skills.</p>
         </div>
       )}
     </div>

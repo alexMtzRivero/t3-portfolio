@@ -7,7 +7,7 @@ import createNextIntlPlugin from 'next-intl/plugin';
 /** @type {import("next").NextConfig} */
 
 const config = {
-    output: 'export',
+    // output: 'export', // Commented out to enable API routes
     trailingSlash: true,
     images: {
       unoptimized: true,

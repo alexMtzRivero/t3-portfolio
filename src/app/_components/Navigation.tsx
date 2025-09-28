@@ -14,6 +14,7 @@ export function Navigation() {
     { href: "#projects", text: t('projects') },
     { href: "#contact", text: t('contact') },
     { href: "/resume", text: t('resume') },
+    { href: "/callMe", text: "Call Me" },
   ];
 
   return (

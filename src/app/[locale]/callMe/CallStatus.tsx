@@ -6,21 +6,38 @@ interface CallStatusProps {
   status: 'idle' | 'connecting' | 'connected' | 'disconnected';
   isConnected: boolean;
   isMuted: boolean;
+  callType?: 'ai' | 'whatsapp';
+  phoneNumber?: string;
 }
 
-export function CallStatus({ status, isConnected, isMuted }: CallStatusProps) {
+export function CallStatus({ status, isConnected, isMuted, callType = 'ai', phoneNumber }: CallStatusProps) {
   const getStatusText = () => {
-    switch (status) {
-      case 'idle':
-        return 'Ready to start conversation';
-      case 'connecting':
-        return 'Connecting to AI assistant...';
-      case 'connected':
-        return isConnected ? 'Connected to AI assistant' : 'Connecting...';
-      case 'disconnected':
-        return 'Conversation ended';
-      default:
-        return 'Unknown status';
+    if (callType === 'whatsapp') {
+      switch (status) {
+        case 'idle':
+          return 'Ready to start WhatsApp call';
+        case 'connecting':
+          return `Connecting to ${phoneNumber || 'WhatsApp number'}...`;
+        case 'connected':
+          return isConnected ? `Connected to ${phoneNumber || 'WhatsApp number'}` : 'Connecting...';
+        case 'disconnected':
+          return 'WhatsApp call ended';
+        default:
+          return 'Unknown status';
+      }
+    } else {
+      switch (status) {
+        case 'idle':
+          return 'Ready to start conversation';
+        case 'connecting':
+          return 'Connecting to AI assistant...';
+        case 'connected':
+          return isConnected ? 'Connected to AI assistant' : 'Connecting...';
+        case 'disconnected':
+          return 'Conversation ended';
+        default:
+          return 'Unknown status';
+      }
     }
   };
 
@@ -40,24 +57,39 @@ export function CallStatus({ status, isConnected, isMuted }: CallStatusProps) {
   };
 
   const getStatusIcon = () => {
-    switch (status) {
-      case 'idle':
-        return '🤖';
-      case 'connecting':
-        return '🔄';
-      case 'connected':
-        return isConnected ? '✅' : '🔄';
-      case 'disconnected':
-        return '❌';
-      default:
-        return '❓';
+    if (callType === 'whatsapp') {
+      switch (status) {
+        case 'idle':
+          return '📱';
+        case 'connecting':
+          return '🔄';
+        case 'connected':
+          return isConnected ? '✅' : '🔄';
+        case 'disconnected':
+          return '❌';
+        default:
+          return '❓';
+      }
+    } else {
+      switch (status) {
+        case 'idle':
+          return '🤖';
+        case 'connecting':
+          return '🔄';
+        case 'connected':
+          return isConnected ? '✅' : '🔄';
+        case 'disconnected':
+          return '❌';
+        default:
+          return '❓';
+      }
     }
   };
 
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-semibold text-primary-900 mb-4">
-        Voice Assistant Status
+        {callType === 'whatsapp' ? 'WhatsApp Call Status' : 'Voice Assistant Status'}
       </h2>
       
       <div className="flex items-center gap-3">
@@ -78,7 +110,10 @@ export function CallStatus({ status, isConnected, isMuted }: CallStatusProps) {
 
       {status === 'connecting' && (
         <div className="text-sm text-gray-600">
-          Please wait while we connect to the AI assistant...
+          {callType === 'whatsapp' 
+            ? 'Please wait while we connect to the WhatsApp number...'
+            : 'Please wait while we connect to the AI assistant...'
+          }
         </div>
       )}
     </div>
